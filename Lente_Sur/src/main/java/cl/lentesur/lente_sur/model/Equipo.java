@@ -37,15 +37,6 @@ public abstract class Equipo implements Revisable {
     public boolean requiereMantenimiento() {
         return !"DISPONIBLE".equalsIgnoreCase(estado);
     }
-    @Override
-    public boolean verificarEstado() {
-        return "DISPONIBLE".equalsIgnoreCase(estado);
-    }
-
-    @Override
-    public boolean requiereMantenimiento() {
-        return !verificarEstado();
-    }
 
     public int getIdEquipo() {
         return idEquipo;
