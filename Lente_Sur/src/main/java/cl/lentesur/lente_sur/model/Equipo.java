@@ -27,6 +27,7 @@ public abstract class Equipo implements Revisable {
     }
 
     public abstract String getTipoEquipo();
+    public abstract double calcularValor();
 
     @Override
     public boolean verificarEstado() {

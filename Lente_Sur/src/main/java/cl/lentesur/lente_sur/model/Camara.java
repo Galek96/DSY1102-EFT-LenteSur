@@ -20,6 +20,12 @@ public class Camara extends Equipo {
     public String getTipoEquipo() {
         return "CAMARA";
     }
+
+    @Override
+    public double calcularValor() {
+        return getPrecioBase() + (cantidadLentes * 5000.0);
+    }
+
     @Override
     public boolean requiereMantenimiento() {
         return !verificarEstado() || cantidadLentes <= 0;

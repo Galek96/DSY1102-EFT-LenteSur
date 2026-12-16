@@ -20,6 +20,12 @@ public class Luz extends Equipo {
     public String getTipoEquipo() {
         return "LUZ";
     }
+
+    @Override
+    public double calcularValor() {
+        return getPrecioBase() + (potenciaWatts * 20.0);
+    }
+
     @Override
     public boolean requiereMantenimiento() {
         return !verificarEstado() || potenciaWatts <= 0;

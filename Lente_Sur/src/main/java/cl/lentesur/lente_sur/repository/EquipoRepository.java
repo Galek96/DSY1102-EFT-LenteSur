@@ -1,20 +1,27 @@
 package cl.lentesur.lente_sur.repository;
 
-import cl.lentesur.lente_sur.dao.EquipoDAO;
-import cl.lentesur.lente_sur.model.Camara;
-import cl.lentesur.lente_sur.model.Equipo;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import cl.lentesur.lente_sur.dao.EquipoDAO;
+import cl.lentesur.lente_sur.model.Camara;
+import cl.lentesur.lente_sur.model.Equipo;
+
 public class EquipoRepository {
 
     private final EquipoDAO equipoDAO;
+    private final List<Equipo> cacheEquipos = new ArrayList<>();
     private final List<Camara> cacheCamaras = new ArrayList<>();
 
     public EquipoRepository(EquipoDAO equipoDAO) {
         this.equipoDAO = equipoDAO;
+    }
+
+    public List<Equipo> listarTodos() throws SQLException {
+        cacheEquipos.clear();
+        cacheEquipos.addAll(equipoDAO.listarTodos());
+        return new ArrayList<>(cacheEquipos);
     }
 
     public List<Camara> listarCamaras() throws SQLException {
@@ -25,23 +32,34 @@ public class EquipoRepository {
 
     public boolean agregar(Equipo equipo) throws SQLException {
         boolean insertado = equipoDAO.insertar(equipo);
-        if (insertado && equipo instanceof Camara camara) {
-            cacheCamaras.add(camara);
+        if (insertado) {
+            listarTodos();
+            if (equipo instanceof Camara camara) {
+                cacheCamaras.add(camara);
+            }
         }
         return insertado;
     }
 
-    public boolean actualizarCamara(Camara camara) throws SQLException {
-        boolean actualizado = equipoDAO.actualizarCamara(camara);
+    public boolean actualizar(Equipo equipo) throws SQLException {
+        boolean actualizado = equipoDAO.actualizar(equipo);
         if (actualizado) {
-            listarCamaras();
+            listarTodos();
+            if (equipo instanceof Camara) {
+                listarCamaras();
+            }
         }
         return actualizado;
+    }
+
+    public boolean actualizarCamara(Camara camara) throws SQLException {
+        return actualizar((Equipo) camara);
     }
 
     public boolean eliminar(int idEquipo) throws SQLException {
         boolean eliminado = equipoDAO.eliminar(idEquipo);
         if (eliminado) {
+            cacheEquipos.removeIf(e -> e.getIdEquipo() == idEquipo);
             cacheCamaras.removeIf(c -> c.getIdEquipo() == idEquipo);
         }
         return eliminado;

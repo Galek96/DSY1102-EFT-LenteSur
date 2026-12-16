@@ -3,113 +3,60 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Tab?>
-<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.lentesur.lente_sur.HelloController">
-    <padding>
-        <Insets top="12" right="12" bottom="12" left="12"/>
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.lentesur.lente_sur.HelloController"
+            prefWidth="980.0" prefHeight="540.0">
 
-    <HBox spacing="8" alignment="CENTER_LEFT">
-        <Label text="LenteSur - Gestión Integral" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-        <HBox HBox.hgrow="ALWAYS"/>
-        <Button text="Vista Secundaria" onAction="#onAbrirVistaSecundaria"/>
-    </HBox>
+    <top>
+        <VBox spacing="8.0">
+            <padding>
+                <Insets top="14.0" right="16.0" bottom="8.0" left="16.0"/>
+            </padding>
+            <Label text="LenteSur — Equipos"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+            <TextField fx:id="txtBuscar"
+                       promptText="Buscar por código, tipo, marca, modelo, cliente o estado..."/>
+        </VBox>
+    </top>
 
-    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-        <Tab text="Clientes">
-            <VBox spacing="10">
-                <padding>
-                    <Insets top="10" right="10" bottom="10" left="10"/>
-                </padding>
+    <center>
+        <TableView fx:id="tablaEquipos">
+            <BorderPane.margin>
+                <Insets top="4.0" right="16.0" bottom="8.0" left="16.0"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="110.0"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="100.0"/>
+                <TableColumn fx:id="colEquipo" text="Marca / Modelo" prefWidth="230.0"/>
+                <TableColumn fx:id="colCliente" text="Cliente" prefWidth="180.0"/>
+                <TableColumn fx:id="colRut" text="RUT" prefWidth="120.0"/>
+                <TableColumn fx:id="colContacto" text="Contacto" prefWidth="130.0"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="120.0"/>
+                <TableColumn fx:id="colValor" text="Valor Calculado" prefWidth="140.0"/>
+            </columns>
+        </TableView>
+    </center>
 
-                <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Label text="Buscar:"/>
-                    <TextField fx:id="txtBuscar" promptText="Filtrar por RUT, nombre o correo..." HBox.hgrow="ALWAYS"/>
-                </HBox>
-
-                <HBox spacing="8">
-                    <TextField fx:id="txtRut" promptText="RUT"/>
-                    <TextField fx:id="txtNombre" promptText="Nombre completo"/>
-                    <TextField fx:id="txtCorreo" promptText="Correo"/>
-                    <TextField fx:id="txtTelefono" promptText="Teléfono"/>
-                </HBox>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Button text="Guardar" onAction="#onGuardarCliente"/>
-                    <Button text="Actualizar" onAction="#onActualizarCliente"/>
-                    <Button text="Eliminar" onAction="#onEliminarCliente"/>
-                    <Button text="Limpiar" onAction="#onLimpiarCampos"/>
-                    <Label fx:id="lblEstado" text="Listo"/>
-                </HBox>
-
-                <TableView fx:id="tablaClientes" prefHeight="250" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
-                        <TableColumn fx:id="colRut" text="RUT" prefWidth="130"/>
-                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="180"/>
-                        <TableColumn fx:id="colCorreo" text="Correo" prefWidth="200"/>
-                        <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="120"/>
-                    </columns>
-                </TableView>
-            </VBox>
-        </Tab>
-
-        <Tab text="Cámaras">
-            <VBox spacing="10">
-                <padding>
-                    <Insets top="10" right="10" bottom="10" left="10"/>
-                </padding>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Label text="Buscar cámara:"/>
-                    <TextField fx:id="txtBuscarCamara" promptText="Filtrar por código, marca, modelo o tipo..." HBox.hgrow="ALWAYS"/>
-                </HBox>
-
-                <HBox spacing="8">
-                    <TextField fx:id="txtCodigoCamara" promptText="Código (ej. CAM-01)"/>
-                    <TextField fx:id="txtMarcaCamara" promptText="Marca"/>
-                    <TextField fx:id="txtModeloCamara" promptText="Modelo"/>
-                    <TextField fx:id="txtAnioCamara" promptText="Año"/>
-                    <TextField fx:id="txtPrecioCamara" promptText="Precio base"/>
-                </HBox>
-
-                <HBox spacing="8">
-                    <TextField fx:id="txtEstadoCamara" promptText="Estado (ej. Disponible)"/>
-                    <TextField fx:id="txtIdClienteCamara" promptText="ID Cliente"/>
-                    <TextField fx:id="txtLentesCamara" promptText="Cant. lentes"/>
-                    <TextField fx:id="txtTipoCamara" promptText="Tipo cámara (ej. Mirrorless)"/>
-                </HBox>
-
-                <HBox spacing="8" alignment="CENTER_LEFT">
-                    <Button text="Guardar Cámara" onAction="#onGuardarCamara"/>
-                    <Button text="Actualizar Cámara" onAction="#onActualizarCamara"/>
-                    <Button text="Eliminar Cámara" onAction="#onEliminarCamara"/>
-                    <Button text="Limpiar Cámara" onAction="#onLimpiarCamara"/>
-                    <Label fx:id="lblEstadoCamara" text="Listo"/>
-                </HBox>
-
-                <TableView fx:id="tablaCamaras" prefHeight="250" VBox.vgrow="ALWAYS">
-                    <columns>
-                        <TableColumn fx:id="colIdCamara" text="ID" prefWidth="55"/>
-                        <TableColumn fx:id="colCodigoCamara" text="Código" prefWidth="100"/>
-                        <TableColumn fx:id="colMarcaCamara" text="Marca" prefWidth="120"/>
-                        <TableColumn fx:id="colModeloCamara" text="Modelo" prefWidth="140"/>
-                        <TableColumn fx:id="colAnioCamara" text="Año" prefWidth="70"/>
-                        <TableColumn fx:id="colPrecioCamara" text="Precio" prefWidth="100"/>
-                        <TableColumn fx:id="colEstadoCamara" text="Estado" prefWidth="100"/>
-                        <TableColumn fx:id="colTipoCamara" text="Tipo" prefWidth="120"/>
-                        <TableColumn fx:id="colLentesCamara" text="Lentes" prefWidth="70"/>
-                    </columns>
-                </TableView>
-            </VBox>
-        </Tab>
-    </TabPane>
-</VBox>
+    <bottom>
+        <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="4.0" right="16.0" bottom="14.0" left="16.0"/>
+            </padding>
+            <Button text="Agregar" onAction="#onAgregar"/>
+            <Button text="Cambiar Estado" onAction="#onCambiarEstado"/>
+            <Button text="Eliminar" onAction="#onEliminar"/>
+            <Button text="Refrescar" onAction="#onRefrescar"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblEstado" text="Listo."/>
+        </HBox>
+    </bottom>
+</BorderPane>
